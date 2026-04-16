@@ -1,0 +1,231 @@
+ASSESMENT
+
+1.Explain constructor chaining using this()with example ?
+this keyword is used to refer a particular element in the class .
+It refers to the object in the constructor.
+constructor is a method but its a special type of method in which method name is similar to class name but with no return type
+
+class Amazon
+{
+	int amazonId;
+	String Name
+	Product product;
+        
+	Amazon(int amazonId, String Name)
+	{
+		this.amazonId=amazonId;
+		this.Name=Name;
+	}
+}
+In this it is used to refer particular element in class amazon refers amazonId.
+
+class Product
+{	
+	int productid;
+	String productName;
+}
+
+
+2. Explain default  value assigned to instance variable in java with example?
+class Amazon
+{
+	int amazonId;
+	String categoryName;
+	String prodctName;
+	double fees;
+	
+	Amazon()
+	{
+		System.out.println("Amazon is default constructor");
+	}
+}
+class AmazonExecutor
+{
+	public static void main(String[] ae)
+	{
+		Amazon ref=new Amazon();
+		System.out.println(ref.amzonId);
+		System.out.println(ref.categoryName);
+		System.out.println(ref.productName);
+		System.out.println(ref.fees);		
+				
+		ref.amazonId=11;
+		ref.categoryName= "Women Fashions";
+		ref.productName="KurtaSets";
+		ref.fees=1000.0;
+
+		System.out.println("Before Intialization");
+		System.out.println(ref.amzonId);
+		System.out.println(ref.categoryName);
+		System.out.println(ref.productName);
+		System.out.println(ref.fees);	
+	
+	}
+}
+In the above example i have created the amazon class with a 4 instance variables and created a default constructor in executor I created a object and a object on the amazon as ref as refrence name and printed a instance variables with the help oh refrence it gives adefault values because I have not assigned any values so, by default it gives a default values.
+and  after that i assigned some values and then printed it.
+
+4.Write a program to demonstrate a default constructor?
+
+class Amazon
+{
+	int amazonId;
+	String categoryName;
+	String prodctName;
+	double fees;
+	
+	Amazon()
+	{
+		System.out.println("Amazon is default constructor");
+	}
+}
+class AmazonExecutor
+{
+	public static void main(String[] ae)
+	{
+		Amazon ref=new Amazon();
+		System.out.println(ref.amzonId);
+		System.out.println(ref.categoryName);
+		System.out.println(ref.productName);
+		System.out.println(ref.fees);		
+	}
+}
+we can take a same example because we created a Amazon() constructor as a default constructor . Constructor is a method but its a special type of method in which method name is similar to class name but with no return type, and we have a two types of constructor 1. default constructor and 2. parameterized constructor. In that default constructor it is by default called by the compiler. parameterized constructor its that we need to pass some values on that.
+In the above example we have created a default constructor and compiler also creates always either we may call it or not.
+new Amazon();  and it is also type of default constructor we will create with the help of new keyword objects get invoked.
+
+5.Write a program to using a parameterized constructor?
+
+class Amazon
+{
+	int amazonId;
+	String categoryName;
+	String productName;
+	double fees;
+	
+	Amazon(int amazonId,String categoryName,String prodctName,double fees)
+	{
+		System.out.println("Amazon is default constructor");
+		this.amazonId=amazonId;
+		this.categoryName=categoryName;
+		this.productName=productName;
+		this.fees=fees;
+	}
+	public void getAmazonDetails()
+	{
+		Sysytem.out.println("Invoked");
+	}
+}
+class AmazonExecutor
+{
+	public static void main(String[] ae)
+	{
+		Amazon ref=new Amazon(1,"Brand","Kurta Set",1000.0);
+		system.out.println("Parametrized constructor");
+		amazon.getAmazonDetails();
+		
+	}
+}
+
+6.What is Constructor in java ?Who provides he default Constructor ?
+
+ Constructor is a method but its a special type of method in which method name is similar to class name but with no return type, and special because it is a method which start with uppercase . We have a two types of constructor 1. default constructor and 2. parameterized constructor. 
+
+default constructor is provided by the compiler.
+
+7.Can Constructor havea return type ? Why 
+	constructor has a no return type , when we create a object compiler automatically creates a constructor and return value is and it implically create a object refrence so no need to specify the return type.
+
+3. Write a java a program to perform crud operations on arrays?
+create an array, read , update element
+
+class Amazon 
+{
+    String categoryNames[] = new String[2];
+    int index;
+
+    public boolean addCategory(String category) {
+        boolean isAdded = false;
+        if (category != null && !category.isEmpty()) {
+            categoryNames[index++] = category;
+            isAdded = true;
+        } else {
+            System.out.println(category + " is not valid");
+        }
+        return isAdded;
+    }
+
+    public void getCategories() {
+                for (String c : categoryNames) {
+                System.out.println(c);
+        }
+    }
+
+    
+    public boolean updateCategory(String existingCategory, String updatedCategory) {
+        boolean isUpdated = false;
+        for(int index=0;index<categoryNames.length;index++)
+		{
+			if(categoryNames[index]==existingCategory)
+			{
+				categoryNames[index]=updatedCategory;
+				isUpdated=true;
+			}
+		}
+        if (!isUpdated) {
+            System.out.println(existingCategory + " is not found");
+        }
+        return isUpdated;
+    }
+
+    public boolean deleteCategory(String value) {
+        boolean isDeleted = false;
+        for(int index=0;index<categoryNames.length;index++)
+		{
+			if(categoryNames[index]==value)
+			{
+				categoryNames[index]=null;
+				isDeleted=true;
+			}
+		}
+        if (!isDeleted) {
+            System.out.println(value + " is not found");
+        }
+        return isDeleted;
+    }
+}
+
+class AmazonExecutor 
+{
+    public static void main(String[] args) 
+	{
+
+        Amazon a = new Amazon();
+        boolean added;
+
+        added = a.addCategory("Electronics"); 
+		System.out.println(added);
+        added = a.addCategory("Mobiles"); 
+		System.out.println(added);
+        
+        		
+        boolean updated = a.updateCategory("Mobile", " Mobile Phones");
+        System.out.println(updated);
+
+        a.getCategories();
+
+        boolean deleted = a.deleteCategory("Electronics");
+        System.out.println(deleted + " is deleted");
+
+        a.getCategories();
+    }
+}
+
+8. Give a real-world example of has a relationship?
+
+Like fan has a Capacitor.
+ Amazon has a category. 
+ Movie has an actor.
+ Hotel has afloor and floor has a rooms
+
+		
